@@ -6,7 +6,7 @@
 
 ![分账首页：川西自驾 5 人的总支出、成员净额、谁欠谁与分类花费](screenshots/01-home.png)
 
-`Android 8.0+` · `离线可用` · `不申请任何权限` · `零第三方依赖` · `APK 约 99 KB` · `v1.0`
+`Android 8.0+` · `离线可用` · `不申请任何权限` · `零第三方依赖` · `APK 约 103 KB` · `v1.0`
 
 ---
 
@@ -48,7 +48,9 @@
 
 ### 下载安装
 
-- 下载 [`releases/分账-v1.0.apk`](releases/分账-v1.0.apk)（98,781 字节，约 99 KB，Android 8.0+）
+- 下载 [`releases/SplitMate-v1.0.apk`](releases/SplitMate-v1.0.apk)（102,877 字节，约 103 KB，Android 8.0+）
+- 发布签名：release 证书 `CN=GrayGhost Portfolio`（RSA 4096，SHA-256 `0805ae3e75bdb62452253a5537e5527425fed13a42b0b770a80ba95f996e863c`）；校验方式与证书详情见 [`docs/测试报告.md`](docs/测试报告.md)。
+- 镜像：[AtomGit · GrayGhost/split-bill](https://atomgit.com/GrayGhost/split-bill)（GitHub 为主仓库，内容同步更新）。
 - 文件管理器点开安装；首次需允许「安装未知应用」；新版本直接覆盖安装，数据保留；卸载会清空本地数据，请先在「设置 → 导出备份」保存 JSON。完整使用说明见 [`docs/使用说明.md`](docs/使用说明.md)；本仓库是作品集项目，**不包含完整源码**，关键实现以代码片段形式放在 [`docs/技术实现.md`](docs/技术实现.md)。
 
 ---
@@ -61,7 +63,7 @@
 
 | 决策 | 选择 | 理由 |
 | --- | --- | --- |
-| 语言 / 依赖 | 纯 Java 8 + 原生 View，代码拼装界面；零第三方依赖 | 不引 AndroidX / Material；逻辑全在 `core/` 与共享 `kit/` 内，APK 约 99 KB、无启动初始化负担 |
+| 语言 / 依赖 | 纯 Java 8 + 原生 View，代码拼装界面；零第三方依赖 | 不引 AndroidX / Material；逻辑全在 `core/` 与共享 `kit/` 内，APK 约 103 KB、无启动初始化负担 |
 | 金额 | `long` 整数「分」，禁止 `double` 算钱 | 分摊、余额、结算全程整数；只在 xlsx 数值单元格用 `cents / 100.0`，界面格式化用整数 |
 | 存储 | 本机 JSON `files/splitbill.json`，原子写 + `.bak` 回退 | 单文件可备份、可读、可手工修复；无数据库 |
 | 权限 | 零权限（`aapt2 dump permissions` 只有包名） | 不联网、不读写公共存储；导出/备份走 SAF |
@@ -152,7 +154,7 @@ while 存在负债方与债权方:
 ### 测试
 
 - JVM 单测 **42 个全部通过**（`42 passed, 0 failed, 42 total`）：分摊/余数/非法输入、余额零和与坏数据兜底、贪心结算与暴力最优对照、账期与撤销、文案、示例数据自洽、xlsx 结构、稳定 id。见 [`docs/测试报告.md`](docs/测试报告.md)。
-- 构建验证：`分账-v1.0.apk` 98,781 字节；包名 `com.dsh.splitbill`、版本 1.0 / versionCode 1、minSdk 26 / targetSdk 34、`aapt2 dump permissions` 仅输出包名（零权限）；apksigner 验签通过。XLSX 校验：JVM 解析 XML + 本机 openpyxl 二次打开——3 个 sheet，明细 12 行 / 结算 15 行 / 成员 7 行，冻结 `A2`，金额格式 `"¥"#,##0.00`，明细合计 4165.5、成员净额合计 0。
+- 构建验证：`SplitMate-v1.0.apk` 102,877 字节；包名 `com.dsh.splitbill`、版本 1.0 / versionCode 1、minSdk 26 / targetSdk 34、`aapt2 dump permissions` 仅输出包名（零权限）；apksigner 验签通过。XLSX 校验：JVM 解析 XML + 本机 openpyxl 二次打开——3 个 sheet，明细 12 行 / 结算 15 行 / 成员 7 行，冻结 `A2`，金额格式 `"¥"#,##0.00`，明细合计 4165.5、成员净额合计 0。
 - 真机验证：Yan's Pad（2880×1800）安装运行，5 张截图来自真机；首轮截图暴露的结算净额列宽问题已修复并重新构建。
 
 ### 代码片段
@@ -199,7 +201,7 @@ portfolio/repos/split-bill/
     src/com/dsh/splitbill/   # core/（SplitCore、模型、DemoData、XlsxExport）
                              # data/Store.java · MainActivity · 4 个 Page · 5 个 Sheet/Form
   test/TestMain.java         # 42 个纯 JVM 用例，不公开
-  docs/  releases/分账-v1.0.apk  screenshots/（5 张真机图）
+  docs/  releases/SplitMate-v1.0.apk  screenshots/（5 张真机图）
   README.md  LICENSE  .gitignore
 ```
 
